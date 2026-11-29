@@ -2,13 +2,13 @@
 
 **Software Engineer Intern @ Deloitte Malaysia · Final-year Software Engineering, Universiti Teknologi Malaysia**
 
-[Portfolio](https://mohamedarshathsaleem.github.io) · [LinkedIn](https://www.linkedin.com/in/m-arshath) · [GitHub](https://github.com/Mohamedarshathsaleem) · [Email](mailto:mohamedarshathsaleem@gmail.com) · [Resume](Mohamed-Arshath-Resume.pdf)
+[Portfolio](https://mohamedarshathsaleemgithubio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/m-arshath) · [GitHub](https://github.com/Mohamedarshathsaleem) · [Email](mailto:mohamedarshathsaleem@gmail.com) · [Resume](Mohamed-Arshath-Resume.pdf)
 
 ---
 
 ## About
 
-I'm a full-stack software engineer based in Kuala Lumpur, finishing a Bachelor of Computer Science (Software Engineering) with Honours at UTM (CGPA 3.88 / 4.00, graduating March 2027).
+I'm a full-stack software engineer based in Kuala Lumpur, finishing a Bachelor of Computer Science (Software Engineering) with Honours at UTM (CGPA 3.89 / 4.00, graduating March 2027).
 
 I currently lead a team of six interns at Deloitte Malaysia, building production systems across the full SDLC. My work spans full-stack development, legacy modernisation, application security and RAG-based AI tools, mainly with Java, Spring Boot, React and Node.js.
 
