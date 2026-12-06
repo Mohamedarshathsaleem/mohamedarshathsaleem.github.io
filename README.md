@@ -17,12 +17,12 @@ I'm open to **graduate software engineering roles from 2027**.
 ## Experience
 
 **Software Engineer Intern**, Deloitte Malaysia, Technology & Transformation
-*Aug 2026 – Present · Kuala Lumpur*
+*Aug 2026 – Feb 2027 · Kuala Lumpur*
 - Leading 6 interns to build a MERN-stack Shift Monitoring System for 10 engineers on a 24/7 rotation
 - Deployed it on AWS EC2 with Docker and GitHub Actions, with CloudWatch monitoring and automated daily MongoDB backups to S3
 - Modernising a legacy JSP system for a telecommunications client into React and Spring Boot
 - Remediated penetration-test findings including SQL and XPath injection
-- Built a self-initiated RAG assistant (Python, LangChain, Azure OpenAI, ChromaDB) that cut documentation lookup time by 30%
+- Built a self-initiated RAG assistant (Python, Ollama, ChromaDB, Streamlit) that cut documentation lookup time by 30%
 
 **Part-Time Full Stack Developer**, Optimal Systems Engineering Sdn. Bhd.
 *Jun 2025 – Jun 2026 · Skudai, Johor*
@@ -42,7 +42,7 @@ Digitised the ISO 50001 PDCA Plan phase with Significant Energy Use detection an
 **Shift Monitoring System, Deloitte Malaysia (internal)** · *React, TypeScript, Node.js, MongoDB, AWS, Docker*
 MERN-stack system used by 10 engineers on a 24/7 support rotation. I lead the team of 6 interns building it.
 
-**Documentation RAG Assistant, Deloitte Malaysia (internal)** · *Python, LangChain, Azure OpenAI, ChromaDB*
+**Documentation RAG Assistant, Deloitte Malaysia (internal)** · *Python, Ollama, ChromaDB, Streamlit*
 Self-initiated assistant that answers questions across project documentation, cutting lookup time by 30%.
 
 **UTMSport, team course project (2025)** · *Flutter, Dart, Firebase, Stripe*
@@ -56,15 +56,17 @@ MLP classifier predicting Dropout / Enrolled / Graduate on the UCI dataset of 4,
 | | |
 |---|---|
 | **Languages** | Java, JavaScript, TypeScript, Python, PHP, SQL, Dart, C++ |
-| **Frameworks** | Spring Boot, Laravel, React, Node.js, Express.js, Angular, Vue.js, Flutter |
-| **AI & Security** | LLMs, RAG, LangChain, vector databases, application security |
+| **Frameworks** | Spring Boot, Laravel, React, Node.js, Express.js, Angular, Vue.js, Flutter, JSP |
+| **AI & Security** | LLMs, RAG, Ollama, vector databases, application security |
 | **Databases** | PostgreSQL, MySQL, MongoDB, ChromaDB |
 | **Cloud & DevOps** | AWS (EC2, S3, CloudWatch), Docker, GitHub Actions, Azure DevOps, Linux, Bash |
 | **Testing** | JUnit, Jest, Vitest, PHPUnit, Playwright, Postman |
-| **Tools** | Git, Maven, Swagger, Jira, Figma |
-| **Practices** | RESTful APIs, JWT & RBAC, microservices, MVC, OOP, CI/CD, Agile Scrum |
+| **Tools** | Git, Maven, Swagger, IntelliJ IDEA, DBeaver, Jira, Figma |
+| **Practices** | RESTful APIs, JWT & RBAC, microservices, MVC, OOP, CI/CD, Agile Scrum, Waterfall |
 
-**Certifications & training:** Skills2Work Data Center Foundation Training, UTM × The Asia Foundation × Microsoft (Nov 2025) · Data Analytics for Organization, UTM Professional Skills Certificate (Jun 2025)
+**Certifications & training:** Claude Certified Architect, Professional (CCAR-P), Anthropic (Dec 2026) · Claude Certified Developer, Foundational (CCDV-F), Anthropic (Nov 2026) · Skills2Work Data Center Foundation Training, UTM × The Asia Foundation × Microsoft (Nov 2025) · Data Analytics for Organization, UTM Professional Skills Certificate (Jun 2025)
+
+**Courses:** Spring Framework Master Class, Udemy (Nov 2026) · The Ultimate DevOps Bootcamp, Udemy (Nov 2026) · React, NodeJS, Express & MongoDB: The MERN Fullstack Guide, Udemy (Oct 2026) · GitHub Copilot, Claude Code, MCP, Skills: Dev Bootcamp 2026, Udemy (Aug 2026)
 
 ## Repository structure
 
@@ -85,7 +87,7 @@ A static site with no build step: HTML, CSS and vanilla JavaScript, deployed on 
     │   ├── sections.css        # one block per page section
     │   └── overrides.css       # responsive, reduced motion, print
     ├── js/main.js              # interactions (deferred; the page works without it)
-    ├── images/                 # profile photo and project screenshots (WebP)
+    ├── images/                 # profile photo (JPG) and project screenshots (WebP)
     └── media/                  # short muted demo clip and its poster frame
 ```
 

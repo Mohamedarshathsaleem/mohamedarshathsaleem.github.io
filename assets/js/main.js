@@ -252,6 +252,8 @@
             video.addEventListener('pause', syncLabel);
 
             if (toggle) {
+                // Native controls are the no-JS fallback; the custom button replaces them
+                video.controls = false;
                 toggle.hidden = false;
                 syncLabel();
                 toggle.addEventListener('click', () => {
@@ -281,7 +283,7 @@
         if (year) year.textContent = String(new Date().getFullYear());
     }
 
-    // Reveal styles only apply once this flag is set (see .js .reveal in style.css)
+    // Reveal styles only apply once this flag is set (see .js .reveal in assets/css/components.css)
     root.classList.add('js');
 
     initScrollUi();
