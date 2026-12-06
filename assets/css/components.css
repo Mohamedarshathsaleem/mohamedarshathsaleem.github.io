@@ -1,0 +1,170 @@
+/* components.css: shared components (section headers, buttons, tags, cards, reveal).
+   Load order: base → layout → components → sections → overrides.
+   The cascade depends on that order; keep it the same in every HTML page. */
+
+/* ============================================================
+   SHARED COMPONENTS
+   ============================================================ */
+section {
+    padding: 5.5rem 6%;
+}
+
+/* Alternate sections sit on a faint raised surface */
+#about, #projects, #contact {
+    background: var(--surface);
+    border-block: 1px solid var(--border);
+}
+
+/* Section headers */
+.section-header {
+    max-width: 1100px;
+    margin: 0 auto 3.5rem;
+}
+.section-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.9rem;
+    font-family: 'Fira Code', monospace;
+}
+.section-tag b { color: var(--text-muted); font-weight: 500; }
+.section-tag::after { content: ''; width: 3.5rem; height: 1px; background: var(--primary-line); }
+.section-header h2 {
+    font-size: clamp(2.1rem, 5.4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.section-lede {
+    max-width: 60ch;
+    margin-top: 0.9rem;
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+}
+
+/* Personal note: a short first-person aside inside a card */
+.takeaway {
+    position: relative;
+    padding: 1rem 1.15rem;
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 4px 12px 12px 12px;
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+.takeaway-label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.74rem;
+    color: var(--primary-text);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: var(--tr);
+    white-space: nowrap;
+}
+.btn-primary {
+    background: var(--primary-btn);
+    color: #fff;
+    border-color: var(--primary-btn);
+    box-shadow: 0 10px 26px -10px rgba(255, 0, 79, 0.75);
+}
+.btn-primary:visited { color: #fff; }
+.btn-primary:hover {
+    background: var(--primary-btn-hover);
+    border-color: var(--primary-btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -10px rgba(255, 0, 79, 0.9);
+}
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+.btn:active { transform: translateY(0); }
+
+/* Social icon */
+.social-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 1rem;
+    transition: var(--tr);
+}
+.social-icon:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* Reveal animation — only hidden when JS has loaded */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Tech used (experience + projects): a plain dotted list, not pills */
+.p-tags {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.2rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+.p-tags span { white-space: nowrap; }
+.p-tags span:not(:last-child)::after { content: '·'; content: '·' / ''; margin: 0 0.55rem; color: var(--primary); }
+
+/* Cards: cursor spotlight (--mx/--my set by assets/js/main.js) + hover glow */
+.exp-card, .proj-card {
+    position: relative;
+    isolation: isolate;
+    transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.exp-card::before, .proj-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 0, 79, 0.14), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+    pointer-events: none;
+}
+.exp-card:hover::before, .proj-card:hover::before { opacity: 1; }
+.exp-card:hover, .proj-card:hover {
+    border-color: var(--primary-line);
+    box-shadow: 0 24px 50px -28px rgba(255, 0, 79, 0.45);
+}
+

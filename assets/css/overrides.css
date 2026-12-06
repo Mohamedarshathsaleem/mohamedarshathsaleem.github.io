@@ -1,0 +1,85 @@
+/* overrides.css: responsive breakpoints, reduced motion, print. Must load last.
+   Load order: base → layout → components → sections → overrides.
+   The cascade depends on that order; keep it the same in every HTML page. */
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+/* Keep the footer links clear of the fixed back-to-top button */
+@media (min-width: 601px) {
+    .footer-nav { margin-right: 3.5rem; }
+}
+
+@media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-photo { justify-self: start; max-width: 300px; order: -1; }
+    .hero-photo img { aspect-ratio: 1 / 1; }
+
+    .about-content { grid-template-columns: 1fr; gap: 2.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .proj-card.wide,
+    .proj-card.wide.flip { grid-template-columns: 1fr; gap: 1.75rem; }
+    .proj-card.wide.flip .proj-media { order: 0; }
+}
+
+@media (max-width: 600px) {
+    section { padding: 4rem 1rem; }
+    .nav-container { padding: 0 1rem; }
+
+    #home { padding-top: calc(var(--nav-h) + 1.5rem); }
+    .hero-photo { max-width: 200px; }
+    .hero-photo::before { inset: 10px -10px -10px 10px; }
+
+    .stat { padding-left: 0.9rem; }
+
+    .exp-list { padding-left: 1.4rem; }
+    .exp-card, .proj-card { padding: 1.4rem; }
+    .exp-card::after { left: calc(-1.4rem - 1px); top: 1.6rem; }
+    .exp-meta { align-items: flex-start; text-align: left; }
+
+    .proj-card.featured { padding: 1.5rem; }
+    .phones img { border-width: 3px; border-radius: 12px; }
+    .stag:not(:last-child)::after { margin: 0 0.5rem; }
+
+    .skill-row { grid-template-columns: 1fr; gap: 0.75rem; }
+    .p-tags span { font-size: 0.8rem; }
+
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-nav { justify-content: center; flex-wrap: wrap; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================================
+   PRINT — plain, ink-friendly version of the page
+   ============================================================ */
+@media print {
+    :root {
+        --bg: #fff; --bg-alt: #fff; --bg-card: #fff;
+        --text: #000; --text-secondary: #222; --text-muted: #444;
+        --border: #ccc; --border-strong: #999;
+    }
+    html { color-scheme: light; }
+    .bg-atmosphere, .proj-media,
+    #navbar, .mobile-menu, .mobile-overlay, .scroll-progress, .back-to-top,
+    .skip-link, .hero-btns, .hero-socials, .contact-actions, .footer-nav { display: none !important; }
+    section { padding: 1.25rem 0; }
+    #home { min-height: 0; padding-top: 0; }
+    .js .reveal { opacity: 1; transform: none; }
+    .exp-card, .proj-card, .side-block { break-inside: avoid; }
+    .p-tags span { color: #000; }
+    .proj-links a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; }
+}

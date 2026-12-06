@@ -1,0 +1,200 @@
+/* layout.css: page chrome (atmosphere backdrop, scroll progress, navigation, mobile menu).
+   Load order: base → layout → components → sections → overrides.
+   The cascade depends on that order; keep it the same in every HTML page. */
+
+/* ============================================================
+   ATMOSPHERE — fixed backdrop: two colour washes, a fading
+   grid and film grain
+   ============================================================ */
+.bg-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(60rem 40rem at 88% -12%, rgba(255, 0, 79, 0.17), transparent 60%),
+        radial-gradient(45rem 35rem at -12% 40%, rgba(255, 122, 89, 0.07), transparent 60%);
+}
+.bg-atmosphere::before,
+.bg-atmosphere::after { content: ''; position: absolute; inset: 0; }
+.bg-atmosphere::before {
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 25%, transparent 78%);
+}
+.bg-atmosphere::after {
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   SCROLL PROGRESS BAR
+   ============================================================ */
+.scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--primary);
+    z-index: 10000;
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+#navbar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    z-index: 900;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+#navbar.scrolled {
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    transition: var(--tr);
+}
+.logo span { color: var(--primary); }
+.logo:hover { opacity: 0.8; }
+
+.nav-links {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    transition: var(--tr);
+}
+.nav-link:hover, .nav-link.active { color: var(--text); }
+.nav-link.active { box-shadow: inset 0 -2px 0 var(--primary); border-radius: 0; }
+
+.nav-cta {
+    display: inline-block;
+    margin-left: 0.6rem;
+    padding: 0.45rem 1.05rem;
+    border: 1px solid var(--primary-line);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--tr);
+}
+.nav-cta:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 12px 10px;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+}
+.hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: var(--tr);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+.mobile-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 950;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.mobile-overlay.active { opacity: 1; pointer-events: all; }
+
+.mobile-menu {
+    position: fixed;
+    top: 0; right: 0;
+    width: min(290px, 80vw);
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    background: #111;
+    border-left: 1px solid var(--border);
+    z-index: 960;
+    display: flex;
+    flex-direction: column;
+    padding: 5.5rem 1.75rem 2rem;
+    transform: translateX(100%);
+    visibility: hidden;
+    /* visibility flips after the slide-out, but immediately on open so focus can move in */
+    transition: transform 0.35s var(--ease), visibility 0s linear 0.35s;
+}
+.mobile-menu.active {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.35s var(--ease), visibility 0s;
+}
+
+.mobile-link {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.9rem 1.25rem;
+    border-radius: 10px;
+    transition: var(--tr);
+}
+.mobile-link:hover { color: var(--text); background: var(--primary-soft); }
+
+.close-btn {
+    position: absolute;
+    top: 1.25rem; right: 1.25rem;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: var(--tr);
+}
+.close-btn:hover { border-color: var(--primary); color: var(--primary); }
+

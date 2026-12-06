@@ -1,0 +1,119 @@
+/* base.css: design tokens, reset, utility classes.
+   Load order: base → layout → components → sections → overrides.
+   The cascade depends on that order; keep it the same in every HTML page. */
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+    --primary: #ff004f;
+    --primary-dark: #cc003f;
+    /* Button fill is slightly darker than --primary so white text meets WCAG AA (4.7:1) */
+    --primary-btn: #e60047;
+    --primary-btn-hover: #c4003c;
+    /* Lighter accent for small text on dark cards (6:1, AA) */
+    --primary-text: #ff6b93;
+    --primary-soft: rgba(255, 0, 79, 0.1);
+    --primary-line: rgba(255, 0, 79, 0.35);
+    --bg: #0a0a0a;
+    --bg-alt: #0f0f0f;
+    --bg-card: #141414;
+    --surface: rgba(255, 255, 255, 0.022);
+    --grid: rgba(255, 255, 255, 0.045);
+    --text: #ffffff;
+    --text-secondary: #b0b0b0;
+    --text-muted: #8a8a8a;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --nav-h: 68px;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --tr: color 0.25s var(--ease), background-color 0.25s var(--ease),
+          border-color 0.25s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease);
+    --radius: 14px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+body.menu-open { overflow: hidden; }
+
+main:focus { outline: none; }
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+a:visited { color: inherit; }
+ul { list-style: none; }
+button { font-family: inherit; }
+
+::selection { background: var(--primary); color: #fff; }
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: fixed;
+    top: 0.75rem; left: 0.75rem;
+    z-index: 10001;
+    padding: 0.7rem 1.1rem;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transform: translateY(-200%);
+    transition: transform 0.2s var(--ease);
+}
+.skip-link:visited { color: var(--bg); }
+.skip-link:focus { transform: translateY(0); }
+
+.icon {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* Let grid children shrink below their content width */
+.hero-grid > *, .about-content > *, .projects-grid > * { min-width: 0; }
+

@@ -225,12 +225,53 @@
     function initCardSpotlight() {
         if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-        document.querySelectorAll('.exp-card, .proj-card, .side-block, .contact-panel').forEach((card) => {
+        document.querySelectorAll('.exp-card, .proj-card').forEach((card) => {
             card.addEventListener('pointermove', (event) => {
                 const rect = card.getBoundingClientRect();
                 card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
                 card.style.setProperty('--my', `${event.clientY - rect.top}px`);
             }, { passive: true });
+        });
+    }
+
+    /* ---------- Demo clips: play while on screen, with a pause control ----------
+       Never autoplays under reduced motion; the button still lets people start it. */
+    function initDemoVideos() {
+        document.querySelectorAll('.demo-video').forEach((video) => {
+            const toggle = video.parentElement.querySelector('.media-toggle');
+            let pausedByUser = prefersReducedMotion;
+
+            const syncLabel = () => {
+                if (toggle) toggle.textContent = video.paused ? 'Play clip' : 'Pause clip';
+            };
+            const tryPlay = () => {
+                video.play().catch(() => syncLabel());
+            };
+
+            video.addEventListener('play', syncLabel);
+            video.addEventListener('pause', syncLabel);
+
+            if (toggle) {
+                toggle.hidden = false;
+                syncLabel();
+                toggle.addEventListener('click', () => {
+                    pausedByUser = !video.paused;
+                    if (pausedByUser) video.pause();
+                    else tryPlay();
+                });
+            }
+
+            if (!hasIntersectionObserver) {
+                if (!pausedByUser) tryPlay();
+                return;
+            }
+            new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    // Under reduced motion only the button starts the clip; it never resumes by itself
+                    if (entry.isIntersecting && !pausedByUser && !prefersReducedMotion) tryPlay();
+                    else if (!entry.isIntersecting) video.pause();
+                });
+            }, { threshold: 0.4 }).observe(video);
         });
     }
 
@@ -249,5 +290,6 @@
     initTypedLine();
     initCounters();
     initCardSpotlight();
+    initDemoVideos();
     initFooterYear();
 })();
