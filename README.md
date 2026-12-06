@@ -66,6 +66,30 @@ MLP classifier predicting Dropout / Enrolled / Graduate on the UCI dataset of 4,
 
 **Certifications & training:** Skills2Work Data Center Foundation Training, UTM × The Asia Foundation × Microsoft (Nov 2025) · Data Analytics for Organization, UTM Professional Skills Certificate (Jun 2025)
 
+## Repository structure
+
+A static site with no build step: HTML, CSS and vanilla JavaScript, deployed on Vercel.
+
+```
+├── index.html                  # the portfolio (single page)
+├── 404.html                    # not-found page
+├── Mohamed-Arshath-Resume.pdf  # resume (kept at the root so its public URL never changes)
+├── favicon.svg
+├── robots.txt, sitemap.xml     # SEO
+├── vercel.json                 # security headers, caching, redirects
+└── assets/
+    ├── css/                    # loaded in this order; the cascade depends on it
+    │   ├── base.css            # design tokens, reset, utilities
+    │   ├── layout.css          # backdrop, scroll progress, navigation, mobile menu
+    │   ├── components.css      # buttons, tags, cards, section headers
+    │   ├── sections.css        # one block per page section
+    │   └── overrides.css       # responsive, reduced motion, print
+    ├── js/main.js              # interactions (deferred; the page works without it)
+    └── images/
+```
+
+Run it locally with any static server, for example `python -m http.server 8765`, then open http://localhost:8765.
+
 ---
 
-<sub>This repository hosts my personal portfolio site, built with HTML, CSS and JavaScript and deployed on GitHub Pages.</sub>
+<sub>This repository hosts my personal portfolio site, built with HTML, CSS and JavaScript and deployed on Vercel.</sub>
