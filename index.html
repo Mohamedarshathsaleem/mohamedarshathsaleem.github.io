@@ -153,7 +153,7 @@
                 <p class="hero-role">
                     <span class="sr-only">Software Engineer. Java, Spring Boot, React.</span>
                     <span class="prompt" aria-hidden="true">&gt;</span>
-                    <span class="typed" id="typed" aria-hidden="true" data-phrases="Java · Spring Boot · React|MERN · TypeScript · AWS|Laravel · MySQL · PHPUnit|RAG · LangChain · ChromaDB">Java · Spring Boot · React</span><span class="caret" aria-hidden="true"></span>
+                    <span class="typed" id="typed" aria-hidden="true" data-phrases="Java · Spring Boot · React|MERN · TypeScript · AWS|Laravel · MySQL · PHPUnit|RAG · Ollama · ChromaDB">Java · Spring Boot · React</span><span class="caret" aria-hidden="true"></span>
                 </p>
                 <p class="hero-desc">
                     I'm in my final year of Software Engineering at UTM and interning at
@@ -231,8 +231,18 @@
                     <p>Universiti Teknologi Malaysia (UTM), Johor Bahru · CGPA 3.89 / 4.00</p>
                 </div>
                 <div class="side-block">
-                    <h3>Certifications &amp; Training</h3>
+                    <h3>Certifications</h3>
                     <ul class="cert-list">
+                        <li>
+                            <span class="t-year">Dec 2026</span>
+                            <h4>Claude Certified Architect, Professional (CCAR-P)</h4>
+                            <p>Anthropic</p>
+                        </li>
+                        <li>
+                            <span class="t-year">Nov 2026</span>
+                            <h4>Claude Certified Developer, Foundational (CCDV-F)</h4>
+                            <p>Anthropic</p>
+                        </li>
                         <li>
                             <span class="t-year">Nov 2025</span>
                             <h4>Skills2Work Data Center Foundation Training</h4>
@@ -243,6 +253,15 @@
                             <h4>Data Analytics for Organization</h4>
                             <p>UTM Professional Skills Certificate</p>
                         </li>
+                    </ul>
+                </div>
+                <div class="side-block">
+                    <h3>Courses</h3>
+                    <ul class="course-list">
+                        <li><span class="t-year">Nov 2026</span> Spring Framework Master Class <span class="course-src">Udemy · in28Minutes</span></li>
+                        <li><span class="t-year">Nov 2026</span> The Ultimate DevOps Bootcamp <span class="course-src">Udemy · KodeKloud</span></li>
+                        <li><span class="t-year">Oct 2026</span> React, NodeJS, Express &amp; MongoDB: The MERN Fullstack Guide <span class="course-src">Udemy · Academind</span></li>
+                        <li><span class="t-year">Aug 2026</span> GitHub Copilot, Claude Code, MCP, Skills: Dev Bootcamp 2026 <span class="course-src">Udemy · FirstLink Consulting Services</span></li>
                     </ul>
                 </div>
                 <a href="Mohamed-Arshath-Resume.pdf" class="btn btn-outline" target="_blank" rel="noopener">
@@ -268,7 +287,7 @@
                         <p class="exp-org">Deloitte Malaysia · Technology &amp; Transformation</p>
                     </div>
                     <div class="exp-meta">
-                        <span class="exp-date">Aug 2026 – Present</span>
+                        <span class="exp-date">Aug 2026 – Feb 2027</span>
                         <span class="exp-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Kuala Lumpur</span>
                     </div>
                 </div>
@@ -278,7 +297,7 @@
                     <li>Deployed it on AWS EC2 with Docker and GitHub Actions, and added CloudWatch log monitoring with alerts and automated daily MongoDB backups to S3.</li>
                     <li>Modernising a legacy JSP server-side rendered system for a telecommunications client into a React frontend and Spring Boot backend.</li>
                     <li>Remediated penetration-test findings including SQL and XPath injection, and upgraded vulnerable Maven and npm libraries.</li>
-                    <li>Built a self-initiated RAG assistant (Python, LangChain, Azure OpenAI, ChromaDB) that answers questions across project documentation, cutting lookup time by 30%.</li>
+                    <li>Built a self-initiated RAG assistant (Python, Ollama, ChromaDB, Streamlit) that answers questions across project documentation, cutting lookup time by 30%.</li>
                 </ul>
                 <p class="takeaway">
                     <span class="takeaway-label">What I took from it</span>
@@ -287,7 +306,7 @@
                     guessing, and picked up a lot of Git from the consultants I worked alongside.
                 </p>
                 <div class="p-tags">
-                    <span>React</span><span>TypeScript</span><span>Spring Boot</span><span>Node.js</span><span>MongoDB</span><span>AWS</span><span>Docker</span><span>LangChain</span>
+                    <span>React</span><span>TypeScript</span><span>Spring Boot</span><span>Node.js</span><span>MongoDB</span><span>AWS</span><span>Docker</span><span>Ollama</span>
                 </div>
             </article>
 
@@ -379,7 +398,7 @@
                 </div>
                 <figure class="proj-media media-window">
                     <div class="media-bar" aria-hidden="true">EnMS · SEC analysis</div>
-                    <video class="demo-video" muted loop playsinline preload="metadata"
+                    <video class="demo-video" controls muted loop playsinline preload="metadata"
                            width="1280" height="664" poster="assets/media/enms-poster.webp"
                            aria-label="Screen recording of the EnMS SEC Analysis page switching between bar, pie and line charts">
                         <source src="assets/media/enms-sec-analysis.mp4" type="video/mp4">
@@ -420,8 +439,9 @@
                 <h3>Documentation RAG Assistant</h3>
                 <p>
                     Retrieval-augmented assistant that answers questions across project documentation.
-                    Documents are embedded into a ChromaDB vector store and retrieved through LangChain for
-                    Azure OpenAI to answer from. It cut documentation lookup time by 30%.
+                    Documents are embedded with nomic-embed-text into a ChromaDB vector store, and a llama3.2
+                    model running locally on Ollama answers from the retrieved passages through a simple
+                    Streamlit chat interface. It cut documentation lookup time by 30%.
                 </p>
                 <p class="takeaway">
                     <span class="takeaway-label">Why I built it</span>
@@ -430,7 +450,7 @@
                     and got hands-on with how ingestion, embedding and retrieval actually work.
                 </p>
                 <div class="p-tags">
-                    <span>Python</span><span>LangChain</span><span>Azure OpenAI</span><span>ChromaDB</span>
+                    <span>Python</span><span>Ollama</span><span>ChromaDB</span><span>Streamlit</span>
                 </div>
                 <p class="proj-note">Internal to Deloitte, so the source is not public.</p>
             </article>
@@ -511,7 +531,7 @@
             </div>
             <div class="skill-row">
                 <dt>Frameworks</dt>
-                <dd><span class="stag">Spring Boot</span><span class="stag">React</span><span class="stag">Node.js &amp; Express</span><span class="stag">Laravel</span><span class="stag">Angular</span><span class="stag">Vue.js</span><span class="stag">Flutter</span></dd>
+                <dd><span class="stag">Spring Boot</span><span class="stag">React</span><span class="stag">Node.js &amp; Express</span><span class="stag">Laravel</span><span class="stag">Angular</span><span class="stag">Vue.js</span><span class="stag">Flutter</span><span class="stag">JSP</span></dd>
             </div>
             <div class="skill-row">
                 <dt>Databases</dt>
@@ -523,7 +543,7 @@
             </div>
             <div class="skill-row">
                 <dt>AI &amp; Security</dt>
-                <dd><span class="stag">RAG</span><span class="stag">LangChain</span><span class="stag">Azure OpenAI</span><span class="stag">scikit-learn</span><span class="stag">SQL &amp; XPath injection remediation</span></dd>
+                <dd><span class="stag">RAG</span><span class="stag">Ollama</span><span class="stag">Streamlit</span><span class="stag">scikit-learn</span><span class="stag">SQL &amp; XPath injection remediation</span></dd>
             </div>
             <div class="skill-row">
                 <dt>Testing</dt>
@@ -531,11 +551,11 @@
             </div>
             <div class="skill-row">
                 <dt>Practices</dt>
-                <dd><span class="stag">REST APIs</span><span class="stag">JWT &amp; RBAC</span><span class="stag">Microservices</span><span class="stag">MVC</span><span class="stag">CI/CD</span><span class="stag">Code review</span><span class="stag">Agile Scrum</span></dd>
+                <dd><span class="stag">REST APIs</span><span class="stag">JWT &amp; RBAC</span><span class="stag">Microservices</span><span class="stag">MVC</span><span class="stag">OOP</span><span class="stag">CI/CD</span><span class="stag">Code review</span><span class="stag">Agile Scrum</span><span class="stag">Waterfall</span></dd>
             </div>
             <div class="skill-row">
                 <dt>Tools</dt>
-                <dd><span class="stag">Git</span><span class="stag">Maven</span><span class="stag">Swagger</span><span class="stag">Jira</span><span class="stag">Figma</span></dd>
+                <dd><span class="stag">Git</span><span class="stag">Maven</span><span class="stag">Swagger</span><span class="stag">IntelliJ IDEA</span><span class="stag">DBeaver</span><span class="stag">Jira</span><span class="stag">Figma</span></dd>
             </div>
         </dl>
     </section>
