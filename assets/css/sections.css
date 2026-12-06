@@ -10,11 +10,6 @@
     to   { opacity: 1; transform: none; }
 }
 @keyframes blink { 50% { opacity: 0; } }
-@keyframes float { 50% { transform: translateY(-8px); } }
-@keyframes pulse-ring {
-    0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
-    100% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
-}
 @keyframes slide-up { from { transform: translateY(18px); } to { transform: none; } }
 
 #home {
@@ -43,25 +38,13 @@
 .hero-content > :nth-child(4) { animation-delay: 0.24s; }
 .hero-content > :nth-child(5) { animation-delay: 0.32s; }
 .hero-content > :nth-child(6) { animation-delay: 0.4s; }
+.hero-content > :nth-child(7) { animation-delay: 0.48s; }
 
-.hero-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.82rem;
-    font-weight: 500;
+.hero-kicker {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
     color: var(--text-secondary);
-    padding: 0.4rem 0.9rem;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border-strong);
-    border-radius: 100px;
-    margin-bottom: 1.5rem;
-}
-.status-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: #22c55e;
-    animation: pulse-ring 2s ease-out infinite;
+    margin-bottom: 0.6rem;
 }
 
 .hero-name {
@@ -71,7 +54,7 @@
     letter-spacing: -0.04em;
     margin-bottom: 1.1rem;
 }
-.hero-name span { display: block; padding-bottom: 0.08em; }
+.hero-name span { display: block; padding-bottom: 0.08em; color: var(--primary); }
 
 /* Typed stack line */
 .hero-role {
@@ -98,6 +81,11 @@
     color: var(--text-secondary);
     max-width: 540px;
     line-height: 1.8;
+    margin-bottom: 1rem;
+}
+.hero-avail {
+    font-size: 0.88rem;
+    color: var(--text-muted);
     margin-bottom: 2rem;
 }
 .hero-desc strong { color: var(--text); font-weight: 600; }
@@ -147,54 +135,6 @@
     box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
 }
 
-.photo-chip {
-    position: absolute;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.55rem 0.9rem;
-    background: rgba(16, 16, 16, 0.82);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
-    font-family: 'Fira Code', monospace;
-    font-size: 0.78rem;
-    white-space: nowrap;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
-    animation: float 6s ease-in-out infinite;
-}
-.photo-chip strong { font-size: 1rem; color: var(--primary); }
-.chip-top { top: 9%; left: -14%; }
-.chip-bottom { bottom: 11%; right: -9%; animation-delay: -3s; }
-
-/* ============================================================
-   TECH STRIP (marquee)
-   ============================================================ */
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-.marquee {
-    overflow: hidden;
-    padding: 1.1rem 0;
-    border-block: 1px solid var(--border);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.marquee-track {
-    display: flex;
-    width: max-content;
-    font-family: 'Fira Code', monospace;
-    font-size: 0.82rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    animation: marquee 45s linear infinite;
-}
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee-track span { padding-right: 2.5rem; white-space: nowrap; }
-.marquee-track span::before { content: '\2726'; margin-right: 2.5rem; color: var(--primary); }
-
 /* ============================================================
    ABOUT
    ============================================================ */
@@ -238,10 +178,7 @@
     letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
     margin-bottom: 0.4rem;
-    background: var(--grad-accent);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--text);
 }
 .stat dt {
     font-size: 0.8rem;
@@ -387,6 +324,7 @@
 }
 .exp-points a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .exp-points a:hover { color: var(--primary); }
+.exp-card .takeaway { margin-bottom: 1.25rem; }
 
 /* ============================================================
    PROJECTS
@@ -397,7 +335,6 @@
     gap: 1.25rem;
     max-width: 1100px;
     margin: 0 auto;
-    counter-reset: proj;
 }
 
 .proj-card {
@@ -409,20 +346,7 @@
     flex-direction: column;
     gap: 0.9rem;
 }
-/* Card number, top right */
-.proj-card::after {
-    counter-increment: proj;
-    content: counter(proj, decimal-leading-zero);
-    position: absolute;
-    top: 1.9rem;
-    right: 2rem;
-    font-family: 'Fira Code', monospace;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    pointer-events: none;
-}
 .proj-year {
-    max-width: calc(100% - 3rem);
     font-family: 'Fira Code', monospace;
     font-size: 0.78rem;
     color: var(--text-muted);
@@ -455,18 +379,82 @@
         linear-gradient(135deg, rgba(255, 0, 79, 0.75), rgba(255, 255, 255, 0.08) 40%, rgba(255, 122, 89, 0.55)) border-box;
 }
 .proj-card.featured:hover { border-color: transparent; }
-.proj-card.featured::after {
-    top: 0.75rem;
-    right: 1.75rem;
-    font-size: clamp(3.5rem, 9vw, 6rem);
-    font-weight: 500;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1px var(--primary-line);
-}
-.proj-card.featured .proj-year { max-width: calc(100% - 7rem); }
 .proj-card.featured h3 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); letter-spacing: -0.02em; }
 .proj-card.featured > p { max-width: 78ch; }
+
+/* Wide cards: text beside media; .flip puts the media first */
+.proj-card.wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 2.5rem;
+    align-items: center;
+}
+.proj-card.wide.flip { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.proj-card.wide.flip .proj-media { order: -1; }
+.proj-body { display: flex; flex-direction: column; gap: 0.9rem; }
+.proj-body .p-tags { margin-top: 0.25rem; }
+
+/* Media: app window frame for screen captures */
+.proj-media { position: relative; margin: 0; }
+.media-window {
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1b1b1b;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+.proj-card.featured .media-window { margin-top: 0.75rem; }
+.media-bar {
+    padding: 0.5rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+.media-window video,
+.media-window img { width: 100%; height: auto; display: block; }
+.media-window figcaption {
+    padding: 0.65rem 0.9rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+.media-toggle {
+    position: absolute;
+    top: 2.6rem;
+    right: 0.75rem;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    background: rgba(10, 10, 10, 0.8);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--tr);
+}
+.media-toggle:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Phone screenshots: a slightly fanned, overlapping hand of three */
+.phones {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0;
+}
+.phones img {
+    width: 34%;
+    height: auto;
+    border-radius: 16px;
+    border: 4px solid #222;
+    box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.9);
+    transition: transform 0.35s var(--ease);
+}
+.phones img:nth-child(1) { transform: rotate(-4deg) translateY(10px); margin-right: -6%; }
+.phones img:nth-child(2) { position: relative; z-index: 1; }
+.phones img:nth-child(3) { transform: rotate(3.5deg) translateY(14px); margin-left: -6%; }
+.proj-card.wide:hover .phones img:nth-child(1) { transform: rotate(-6deg) translate(-6px, 6px); }
+.proj-card.wide:hover .phones img:nth-child(3) { transform: rotate(5.5deg) translate(6px, 10px); }
 
 .proj-metrics { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .proj-metrics li {
@@ -532,31 +520,17 @@
     transition: color 0.25s var(--ease);
 }
 .skill-row:hover dt { color: var(--primary); }
-.skill-row dd { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-.stag {
-    padding: 0.4rem 1rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    font-size: 0.9rem;
-    color: var(--text);
-    transition: var(--tr);
-}
-.stag:hover { border-color: var(--primary-line); background: var(--primary-soft); transform: translateY(-2px); }
+.skill-row dd { display: flex; flex-wrap: wrap; row-gap: 0.35rem; }
+.stag { font-size: 0.98rem; color: var(--text); white-space: nowrap; }
+/* Separators are decorative: the empty alt text keeps screen readers from announcing them */
+.stag:not(:last-child)::after { content: '/'; content: '/' / ''; margin: 0 0.7rem; color: var(--text-muted); }
 
 /* ============================================================
    CONTACT
    ============================================================ */
-.contact-panel {
+.contact-body {
     max-width: 1100px;
     margin: 0 auto;
-    padding: clamp(1.75rem, 5vw, 3.5rem);
-    border: 1px solid transparent;
-    border-radius: 22px;
-    background:
-        linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-        linear-gradient(135deg, rgba(255, 0, 79, 0.7), rgba(255, 255, 255, 0.07) 45%, rgba(255, 122, 89, 0.5)) border-box;
-    box-shadow: 0 40px 80px -50px rgba(255, 0, 79, 0.55);
 }
 .contact-intro {
     color: var(--text-secondary);
@@ -567,7 +541,7 @@
 }
 .contact-email {
     display: inline-block;
-    font-size: clamp(1rem, 4.2vw, 2rem);
+    font-size: clamp(1.1rem, 4.6vw, 2.6rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text);
@@ -605,8 +579,8 @@ footer {
     flex-wrap: wrap;
     gap: 1rem;
 }
-.footer-logo { font-size: 1rem; font-weight: 700; }
 footer p { font-size: 0.85rem; color: var(--text-muted); }
+footer .colophon { font-size: 0.78rem; margin-top: 0.2rem; }
 .footer-nav { display: flex; gap: 1.5rem; }
 .footer-nav a { font-size: 0.85rem; color: var(--text-muted); transition: var(--tr); }
 .footer-nav a:hover { color: var(--primary); }

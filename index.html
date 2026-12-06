@@ -148,7 +148,7 @@
     <section id="home" aria-labelledby="hero-heading">
         <div class="hero-grid">
             <div class="hero-content">
-                <p class="hero-status"><span class="status-dot" aria-hidden="true"></span> Open to graduate software engineering roles from 2027</p>
+                <p class="hero-kicker">Hi, I'm</p>
                 <h1 class="hero-name" id="hero-heading">Mohamed <span>Arshath</span></h1>
                 <p class="hero-role">
                     <span class="sr-only">Software Engineer. Java, Spring Boot, React.</span>
@@ -156,10 +156,12 @@
                     <span class="typed" id="typed" aria-hidden="true" data-phrases="Java · Spring Boot · React|MERN · TypeScript · AWS|Laravel · MySQL · PHPUnit|RAG · LangChain · ChromaDB">Java · Spring Boot · React</span><span class="caret" aria-hidden="true"></span>
                 </p>
                 <p class="hero-desc">
-                    Software Engineer Intern at <strong>Deloitte Malaysia</strong> and final-year
-                    Software Engineering undergraduate at UTM. I build full-stack systems and work on
-                    legacy modernisation, application security and RAG-based AI tools.
+                    I'm in my final year of Software Engineering at UTM and interning at
+                    <strong>Deloitte Malaysia</strong>. I've led an intern team on a shift monitoring
+                    system that 10 engineers still use every day, helped move a legacy JSP app to React and
+                    Spring Boot, and taken a Laravel system from first requirements to UAT.
                 </p>
+                <p class="hero-avail">Based in Kuala Lumpur · looking for graduate roles from 2027</p>
                 <div class="hero-btns">
                     <a href="#projects" class="btn btn-primary">
                         See my projects <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -182,24 +184,16 @@
             </div>
             <div class="hero-photo">
                 <img src="assets/images/profilepic.jpg" alt="Portrait of Mohamed Arshath" width="763" height="575" fetchpriority="high">
-                <p class="photo-chip chip-top" aria-hidden="true"><strong>3.89</strong> CGPA</p>
-                <p class="photo-chip chip-bottom" aria-hidden="true"><span class="status-dot"></span> SWE Intern @ Deloitte</p>
             </div>
         </div>
     </section>
-
-    <!-- Decorative tech strip; the same items are listed accessibly under Skills -->
-    <div class="marquee" aria-hidden="true">
-        <div class="marquee-track"><span>Java</span><span>Spring Boot</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>MongoDB</span><span>Laravel</span><span>MySQL</span><span>AWS</span><span>Docker</span><span>GitHub Actions</span><span>Python</span><span>LangChain</span><span>Playwright</span><span>Flutter</span><span>Java</span><span>Spring Boot</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>MongoDB</span><span>Laravel</span><span>MySQL</span><span>AWS</span><span>Docker</span><span>GitHub Actions</span><span>Python</span><span>LangChain</span><span>Playwright</span><span>Flutter</span></div>
-    </div>
 
     <!-- ==============================
          ABOUT SECTION
     ============================== -->
     <section id="about" aria-labelledby="about-heading">
         <div class="section-header reveal">
-            <span class="section-tag"><b>01</b> Get To Know</span>
-            <h2 id="about-heading">About <span>Me</span></h2>
+            <h2 id="about-heading">About</h2>
         </div>
         <div class="about-content">
             <div class="about-text reveal">
@@ -263,8 +257,7 @@
     ============================== -->
     <section id="experience" aria-labelledby="experience-heading">
         <div class="section-header reveal">
-            <span class="section-tag"><b>02</b> Where I've Worked</span>
-            <h2 id="experience-heading">Work <span>Experience</span></h2>
+            <h2 id="experience-heading">Experience</h2>
         </div>
         <div class="exp-list">
 
@@ -287,6 +280,12 @@
                     <li>Remediated penetration-test findings including SQL and XPath injection, and upgraded vulnerable Maven and npm libraries.</li>
                     <li>Built a self-initiated RAG assistant (Python, LangChain, Azure OpenAI, ChromaDB) that answers questions across project documentation, cutting lookup time by 30%.</li>
                 </ul>
+                <p class="takeaway">
+                    <span class="takeaway-label">What I took from it</span>
+                    The JSP-to-React work taught me how to use AI properly, and more importantly how to check
+                    whether what it produced is actually right. I learned to debug with breakpoints instead of
+                    guessing, and picked up a lot of Git from the consultants I worked alongside.
+                </p>
                 <div class="p-tags">
                     <span>React</span><span>TypeScript</span><span>Spring Boot</span><span>Node.js</span><span>MongoDB</span><span>AWS</span><span>Docker</span><span>LangChain</span>
                 </div>
@@ -342,13 +341,13 @@
     ============================== -->
     <section id="projects" aria-labelledby="projects-heading">
         <div class="section-header reveal">
-            <span class="section-tag"><b>03</b> What I've Built</span>
-            <h2 id="projects-heading">Featured <span>Projects</span></h2>
+            <h2 id="projects-heading">Projects</h2>
+            <p class="section-lede">Screens and clips are from the real builds. Two of these are internal to Deloitte, so I can describe them but not show them.</p>
         </div>
         <div class="projects-grid">
 
             <article class="proj-card featured reveal">
-                <span class="proj-year">2026 · Final Year Project · Optimal Systems Engineering</span>
+                <span class="proj-year">2026 · Final-year project · Optimal Systems Engineering</span>
                 <h3>Energy Management System (EnMS)</h3>
                 <p>
                     Web platform that replaces spreadsheet workflows for the Plan phase of ISO 50001.
@@ -375,13 +374,23 @@
                         <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Source code<span class="sr-only"> for the Energy Management System (opens in a new tab)</span>
                     </a>
                 </div>
+                <figure class="proj-media media-window">
+                    <div class="media-bar" aria-hidden="true">EnMS · SEC analysis</div>
+                    <video class="demo-video" muted loop playsinline preload="metadata"
+                           width="1280" height="664" poster="assets/media/enms-poster.webp"
+                           aria-label="Screen recording of the EnMS SEC Analysis page switching between bar, pie and line charts">
+                        <source src="assets/media/enms-sec-analysis.mp4" type="video/mp4">
+                    </video>
+                    <button class="media-toggle" type="button" hidden>Pause clip</button>
+                    <figcaption>A 9-second cut from my demo video: the SEC Analysis page switching between bar, pie and line views.</figcaption>
+                </figure>
             </article>
 
             <article class="proj-card reveal">
                 <span class="proj-year">2026 · Internal system · Deloitte Malaysia</span>
                 <h3>Shift Monitoring System</h3>
                 <p>
-                    MERN-stack web app used by 10 engineers on a 24/7 support rotation. React and TypeScript
+                    MERN-stack web app that 10 engineers on a 24/7 support rotation still use. React and TypeScript
                     frontend, Node.js and Express API with JWT authentication, and MongoDB. It runs in Docker on
                     AWS EC2 with GitHub Actions CI/CD, CloudWatch logs and alerts, and automated daily database
                     backups to S3.
@@ -390,6 +399,12 @@
                     <strong>My role:</strong> team lead for 6 interns. I gathered requirements directly from the
                     engineers and HR, designed the system, reviewed pull requests, and ran the demos, user guide
                     and handover.
+                </p>
+                <p class="takeaway">
+                    <span class="takeaway-label">What I took from it</span>
+                    Leading 6 interns is where I learned how to lead and delegate tasks. I reviewed everyone's
+                    code before merging a PR, built and deployed to AWS through CI/CD, and watched performance
+                    in CloudWatch.
                 </p>
                 <div class="p-tags">
                     <span>React</span><span>TypeScript</span><span>Node.js</span><span>MongoDB</span><span>AWS</span><span>Docker</span><span>Playwright</span>
@@ -405,8 +420,11 @@
                     Documents are embedded into a ChromaDB vector store and retrieved through LangChain for
                     Azure OpenAI to answer from. It cut documentation lookup time by 30%.
                 </p>
-                <p class="proj-role">
-                    <strong>My role:</strong> proposed and built it on my own initiative during the internship.
+                <p class="takeaway">
+                    <span class="takeaway-label">Why I built it</span>
+                    It always amazed me how RAG could pull the right answer out of so many different types of
+                    document. Instead of only watching videos about it, I built one to understand it properly,
+                    and got hands-on with how ingestion, embedding and retrieval actually work.
                 </p>
                 <div class="p-tags">
                     <span>Python</span><span>LangChain</span><span>Azure OpenAI</span><span>ChromaDB</span>
@@ -414,41 +432,58 @@
                 <p class="proj-note">Internal to Deloitte, so the source is not public.</p>
             </article>
 
-            <article class="proj-card reveal">
-                <span class="proj-year">2025 · Team course project</span>
-                <h3>UTMSport</h3>
-                <p>
-                    Flutter app for booking UTM sports facilities, managing sporting events and tracking
-                    student activity, with separate flows for students, event organisers and admins.
-                    Delivered over a 4-sprint Agile Scrum cycle using Firebase Auth, Firestore and Storage,
-                    and Stripe for event payments.
-                </p>
-                <div class="p-tags">
-                    <span>Flutter</span><span>Dart</span><span>Firebase</span><span>Stripe</span>
+            <article class="proj-card wide reveal">
+                <div class="proj-body">
+                    <span class="proj-year">2025 · Team course project</span>
+                    <h3>UTMSport</h3>
+                    <p>
+                        Flutter app for booking UTM sports facilities, managing sporting events and tracking
+                        student activity, with separate flows for students, event organisers and admins.
+                        Delivered over a 4-sprint Agile Scrum cycle using Firebase Auth, Firestore and Storage,
+                        and Stripe for event payments.
+                    </p>
+                    <div class="p-tags">
+                        <span>Flutter</span><span>Dart</span><span>Firebase</span><span>Stripe</span>
+                    </div>
+                    <div class="proj-links">
+                        <a href="https://github.com/Mohamedarshathsaleem/utmsport" target="_blank" rel="noopener">
+                            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Source code<span class="sr-only"> for UTMSport (opens in a new tab)</span>
+                        </a>
+                    </div>
                 </div>
-                <div class="proj-links">
-                    <a href="https://github.com/Mohamedarshathsaleem/utmsport" target="_blank" rel="noopener">
-                        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Source code<span class="sr-only"> for UTMSport (opens in a new tab)</span>
-                    </a>
+                <div class="proj-media phones">
+                    <img src="assets/images/utmsport-register.webp" width="460" height="1026" loading="lazy" decoding="async"
+                         alt="UTMSport registration screen over an aerial photo of the UTM campus">
+                    <img src="assets/images/utmsport-dashboard.webp" width="455" height="1021" loading="lazy" decoding="async"
+                         alt="Student dashboard listing past court reservations with checked-in and rescheduled statuses">
+                    <img src="assets/images/utmsport-booking.webp" width="452" height="1023" loading="lazy" decoding="async"
+                         alt="Admin booking management screen with status, sport and date filters and pending or cancelled bookings">
                 </div>
             </article>
 
-            <article class="proj-card reveal" data-delay="100">
-                <span class="proj-year">2024 · Machine learning</span>
-                <h3>Student Academic Outcomes Prediction</h3>
-                <p>
-                    Multi-layer perceptron that classifies students as Dropout, Enrolled or Graduate from
-                    36 enrolment-time features in the UCI dataset of 4,424 students. Covers EDA, feature
-                    engineering, class imbalance and model tuning, and is written up as a research paper.
-                </p>
-                <div class="p-tags">
-                    <span>Python</span><span>scikit-learn</span><span>pandas</span><span>Jupyter</span>
+            <article class="proj-card wide flip reveal">
+                <div class="proj-body">
+                    <span class="proj-year">2024 · Machine learning</span>
+                    <h3>Student Academic Outcomes Prediction</h3>
+                    <p>
+                        Multi-layer perceptron that classifies students as Dropout, Enrolled or Graduate from
+                        36 enrolment-time features in the UCI dataset of 4,424 students. Covers EDA, feature
+                        engineering, class imbalance and model tuning, and is written up as a research paper.
+                    </p>
+                    <div class="p-tags">
+                        <span>Python</span><span>scikit-learn</span><span>pandas</span><span>Jupyter</span>
+                    </div>
+                    <div class="proj-links">
+                        <a href="https://github.com/Mohamedarshathsaleem/Student-Dropout-Prediction" target="_blank" rel="noopener">
+                            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Notebook<span class="sr-only"> for Student Academic Outcomes Prediction (opens in a new tab)</span>
+                        </a>
+                    </div>
                 </div>
-                <div class="proj-links">
-                    <a href="https://github.com/Mohamedarshathsaleem/Student-Dropout-Prediction" target="_blank" rel="noopener">
-                        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Notebook<span class="sr-only"> for Student Academic Outcomes Prediction (opens in a new tab)</span>
-                    </a>
-                </div>
+                <figure class="proj-media media-window">
+                    <div class="media-bar" aria-hidden="true">prediction.ipynb</div>
+                    <img src="assets/images/dropout-notebook.webp" width="1280" height="620" loading="lazy" decoding="async"
+                         alt="Notebook cell that scales a student's inputs, runs the trained MLP and prints the predicted outcome: Graduate">
+                </figure>
             </article>
 
         </div>
@@ -464,8 +499,7 @@
     ============================== -->
     <section id="skills" aria-labelledby="skills-heading">
         <div class="section-header reveal">
-            <span class="section-tag"><b>04</b> What I Work With</span>
-            <h2 id="skills-heading">Technical <span>Skills</span></h2>
+            <h2 id="skills-heading">Skills</h2>
         </div>
         <dl class="skills-list reveal">
             <div class="skill-row">
@@ -508,12 +542,12 @@
     ============================== -->
     <section id="contact" aria-labelledby="contact-heading">
         <div class="section-header reveal">
-            <span class="section-tag"><b>05</b> Let's Talk</span>
-            <h2 id="contact-heading">Get In <span>Touch</span></h2>
+            <h2 id="contact-heading">Contact</h2>
         </div>
-        <div class="contact-panel reveal">
+        <div class="contact-body reveal">
             <p class="contact-intro">
-                I'm open to graduate software engineering roles from 2027. The quickest way to reach me is email or LinkedIn.
+                If you're hiring graduate software engineers for 2027, or want to ask about anything above,
+                email is the best way to reach me. LinkedIn works too.
             </p>
             <a class="contact-email" href="mailto:mohamedarshathsaleem@gmail.com">mohamedarshathsaleem@gmail.com</a>
             <p class="contact-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Kuala Lumpur, Malaysia</p>
@@ -536,8 +570,10 @@
     <!-- Footer -->
     <footer>
         <div class="footer-inner">
-            <span class="footer-logo">Mohamed Arshath</span>
-            <p>&copy; <span id="year">2026</span> Mohamed Arshath</p>
+            <div class="footer-about">
+                <p>&copy; <span id="year">2026</span> Mohamed Arshath</p>
+                <p class="colophon">Built with plain HTML, CSS and JavaScript, no framework. Last updated December 2026.</p>
+            </div>
             <nav class="footer-nav" aria-label="Footer navigation">
                 <a href="#about">About</a>
                 <a href="#experience">Experience</a>

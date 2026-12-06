@@ -85,7 +85,8 @@ A static site with no build step: HTML, CSS and vanilla JavaScript, deployed on 
     │   ├── sections.css        # one block per page section
     │   └── overrides.css       # responsive, reduced motion, print
     ├── js/main.js              # interactions (deferred; the page works without it)
-    └── images/
+    ├── images/                 # profile photo and project screenshots (WebP)
+    └── media/                  # short muted demo clip and its poster frame
 ```
 
 Run it locally with any static server, for example `python -m http.server 8765`, then open http://localhost:8765.
